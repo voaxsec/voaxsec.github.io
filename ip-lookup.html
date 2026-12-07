@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.ipify.org https://ip-api.com https://ipapi.co https://ipwho.is; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Look up IP geolocation, ISP, ASN, hostname and network context with the VoaxSec IP Lookup Tool. Built for networking and security analysis.">
 <meta name="author" content="Xavier Olvera">
@@ -695,13 +697,29 @@
     if (history.length === 0) { section.style.display = 'none'; return; }
     section.style.display = 'block';
 
-    list.innerHTML = history.map(h => `
-      <div class="history-item" onclick="lookupIP('${h.ip}')">
-        <span class="history-ip">${h.ip}</span>
-        <span class="history-loc">${h.location}</span>
-        <span class="history-arrow">→</span>
-      </div>
-    `).join('');
+    // Build with DOM nodes + textContent: city/country come from third-party APIs,
+    // so they must never be parsed as HTML.
+    list.replaceChildren(...history.map(h => {
+      const item = document.createElement('div');
+      item.className = 'history-item';
+      item.setAttribute('role', 'button');
+      item.tabIndex = 0;
+      item.addEventListener('click', () => lookupIP(h.ip));
+      item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lookupIP(h.ip); } });
+
+      const ipEl = document.createElement('span');
+      ipEl.className = 'history-ip';
+      ipEl.textContent = h.ip;
+      const locEl = document.createElement('span');
+      locEl.className = 'history-loc';
+      locEl.textContent = h.location;
+      const arrow = document.createElement('span');
+      arrow.className = 'history-arrow';
+      arrow.textContent = '→';
+
+      item.append(ipEl, locEl, arrow);
+      return item;
+    }));
   }
 
   function clearHistory() {
@@ -897,7 +915,7 @@
 
     // Coordinates + map link
     document.getElementById('res-coords').textContent = `Lat: ${d.lat} / Lon: ${d.lon}`;
-    document.getElementById('map-link').href = `https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}&zoom=10`;
+    document.getElementById('map-link').href = `https://www.openstreetmap.org/?mlat=${Number(d.lat)}&mlon=${Number(d.lon)}&zoom=10`;
 
     // Risk assessment
     let riskLevel = 'safe';
