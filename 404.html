@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found | VoaxSec</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script>
+  // Apply the saved theme before paint (same key as the rest of the site).
+  if (localStorage.getItem('voaxsec-theme') === 'dark') document.documentElement.classList.add('dark');
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f5f5f3; --bg2: #ebebea; --border: rgba(0,0,0,0.08); --border-hover: rgba(0,0,0,0.18);
+    --text: #1a1a1a; --text-muted: #555; --accent: #007a42; --accent-dim: rgba(0,122,66,0.08);
+    --mono: 'DM Mono', monospace; --sans: 'DM Sans', sans-serif;
+  }
+  :root.dark {
+    --bg: #0a0a0a; --bg2: #111111; --border: rgba(255,255,255,0.07); --border-hover: rgba(255,255,255,0.15);
+    --text: #e8e8e8; --text-muted: #9a9a9a; --accent: #00ff88; --accent-dim: rgba(0,255,136,0.08);
+  }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7; padding: 24px;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(127,127,127,0.06) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(127,127,127,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  main { position: relative; max-width: 560px; width: 100%; }
+  .logo { font-family: var(--mono); font-size: 13px; color: var(--accent); text-decoration: none; letter-spacing: 0.05em; }
+  .logo span { color: var(--text-muted); }
+  .terminal {
+    margin: 32px 0; padding: 20px 24px; background: var(--bg2); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: 2px; font-family: var(--mono); font-size: 13px;
+  }
+  .terminal .prompt { color: var(--accent); }
+  .terminal .out { color: var(--text-muted); }
+  h1 { font-weight: 300; font-size: clamp(32px, 6vw, 48px); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 12px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  p { color: var(--text-muted); margin-bottom: 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+    padding: 12px 24px; border-radius: 2px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg);
+  }
+  .btn.secondary { background: transparent; color: var(--text); border-color: var(--border-hover); }
+  .btn:hover, .btn:focus-visible { opacity: 0.85; }
+  .btn.secondary:hover, .btn.secondary:focus-visible { border-color: var(--accent); color: var(--accent); opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <a href="/" class="logo">voax<span>sec</span>.com</a>
+
+  <div class="terminal" aria-hidden="true">
+    <div><span class="prompt">$</span> curl -I <span id="path">/this-page</span></div>
+    <div class="out">HTTP/2 404 Not Found</div>
+  </div>
+
+  <h1>Page <em>not found</em></h1>
+  <p>The page you're looking for doesn't exist or was moved. Try one of these instead.</p>
+
+  <div class="actions">
+    <a href="/" class="btn">Go to homepage</a>
+    <a href="/#projects" class="btn secondary">Browse tools</a>
+    <a href="/support.html" class="btn secondary">IT support</a>
+  </div>
+</main>
+<script>
+  document.getElementById('path').textContent = location.pathname;
+</script>
+</body>
+</html>
