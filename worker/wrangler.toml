@@ -1,0 +1,16 @@
+# Cloudflare Worker config for the VoaxSec AI proxy.
+# Deploy from this folder with:  npx wrangler deploy
+# Set the API key once with:     npx wrangler secret put ANTHROPIC_API_KEY
+name = "voaxsec-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Per-IP rate limit: 10 requests per 60 seconds (each chat message = 1 request).
+# namespace_id is any number you choose, unique within your Cloudflare account.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
