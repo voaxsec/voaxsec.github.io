@@ -654,6 +654,8 @@
     transition: border-color 0.2s, background 0.2s;
   }
 
+  .contact-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
   .contact-item:hover {
     border-color: var(--border-hover);
     background: var(--bg3);
@@ -1016,6 +1018,7 @@
     <div class="hero-actions">
       <a href="chatbot.html" class="hero-cta">Ask Voax AI →</a>
       <a href="#projects" class="hero-cta secondary">Explore projects</a>
+      <a href="Xavier_Olvera_Resume.pdf" class="hero-cta secondary" download>Download CV ↓</a>
     </div>
 
     <a href="support.html" class="hero-support-cta">
@@ -1303,6 +1306,13 @@
       <div>
         <div class="contact-label">LinkedIn</div>
         <div class="contact-value">Xavier Olvera</div>
+      </div>
+    </a>
+    <a href="Xavier_Olvera_Resume.pdf" class="contact-item" download>
+      <div class="contact-icon">CV</div>
+      <div>
+        <div class="contact-label">Resume</div>
+        <div class="contact-value">Download PDF</div>
       </div>
     </a>
   </div>
