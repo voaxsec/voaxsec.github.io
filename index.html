@@ -576,6 +576,56 @@
     text-transform: uppercase;
   }
 
+  /* CERTIFICATIONS */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .cert-item {
+    padding: 24px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .cert-item:hover {
+    border-color: var(--border-hover);
+    background: var(--bg3);
+  }
+
+  .cert-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .cert-org {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+  }
+
+  .cert-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .cert-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
   /* EDUCATION */
   .edu-list {
     display: flex;
@@ -653,6 +703,8 @@
     text-decoration: none;
     transition: border-color 0.2s, background 0.2s;
   }
+
+  .contact-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
   .contact-item:hover {
     border-color: var(--border-hover);
@@ -953,6 +1005,7 @@
     .skills-grid { grid-template-columns: 1fr; }
     .labs-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
     .projects-grid { grid-template-columns: 1fr; }
     .divider { margin: 0 24px; }
     h1 { font-size: 36px; }
@@ -1016,6 +1069,7 @@
     <div class="hero-actions">
       <a href="chatbot.html" class="hero-cta">Ask Voax AI →</a>
       <a href="#projects" class="hero-cta secondary">Explore projects</a>
+      <a href="Xavier_Olvera_Resume.pdf" class="hero-cta secondary" download>Download Resume ↓</a>
     </div>
 
     <a href="support.html" class="hero-support-cta">
@@ -1178,6 +1232,36 @@
 
 <hr class="divider">
 
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <h2 class="section-label">Certifications</h2>
+  <div class="cert-grid fade-up">
+    <div class="cert-item">
+      <div class="cert-name">Google Cybersecurity Certificate</div>
+      <div class="cert-org">Google</div>
+      <div class="cert-date">July 2025</div>
+      <div class="cert-desc">Python automation, Linux, SQL, network security, threat detection and vulnerability management.</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">Core 2: OS, Software, Security &amp; Operational Procedures</div>
+      <div class="cert-org">IBM</div>
+      <div class="cert-date">November 2025</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">Core 1: Hardware &amp; Network Troubleshooting</div>
+      <div class="cert-org">IBM</div>
+      <div class="cert-date">October 2025</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-name">Windows 10: Administration</div>
+      <div class="cert-org">LinkedIn Learning</div>
+      <div class="cert-date">March 2022</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
 <!-- PROJECTS -->
 <section id="projects">
   <h2 class="section-label">Projects</h2>
@@ -1303,6 +1387,13 @@
       <div>
         <div class="contact-label">LinkedIn</div>
         <div class="contact-value">Xavier Olvera</div>
+      </div>
+    </a>
+    <a href="Xavier_Olvera_Resume.pdf" class="contact-item" download>
+      <div class="contact-icon">↓</div>
+      <div>
+        <div class="contact-label">Resume</div>
+        <div class="contact-value">Download PDF</div>
       </div>
     </a>
   </div>
