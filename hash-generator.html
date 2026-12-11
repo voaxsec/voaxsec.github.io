@@ -38,93 +38,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --bg:          #f5f5f3;
-    --bg2:         #ebebea;
-    --bg3:         #e0e0de;
-    --border:      rgba(0,0,0,0.08);
-    --border-hover:rgba(0,0,0,0.18);
-    --text:        #1a1a1a;
-    --text-muted:  #595959;
-    --text-dim:    #636363;
-    --accent:      #007a42;
-    --accent-dim:  rgba(0,122,66,0.08);
-    --accent-mid:  rgba(0,122,66,0.15);
-    --mono: 'DM Mono', monospace;
-    --sans: 'DM Sans', sans-serif;
-    --red: #cc2200;
-    --green: #007a42;
-  }
-
-  :root.dark {
-    --bg:          #0a0a0a;
-    --bg2:         #111111;
-    --bg3:         #161616;
-    --border:      rgba(255,255,255,0.07);
-    --border-hover:rgba(255,255,255,0.15);
-    --text:        #e8e8e8;
-    --text-muted:  #a0a0a0;
-    --text-dim:    #858585;
-    --accent:      #00ff88;
-    --accent-dim:  rgba(0,255,136,0.08);
-    --accent-mid:  rgba(0,255,136,0.15);
-    --red: #ff4444;
-    --green: #00ff88;
-  }
-
-  /* Theme toggle */
-  .theme-toggle {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--bg2); border: 1px solid var(--border);
-    border-radius: 20px; padding: 5px 12px 5px 8px;
-    cursor: pointer; font-family: var(--mono); font-size: 11px;
-    color: var(--text-muted); letter-spacing: 0.06em;
-    white-space: nowrap; flex-shrink: 0; transition: border-color 0.2s;
-  }
-  .theme-toggle:hover { border-color: var(--border-hover); color: var(--text); }
-  .toggle-track {
-    width: 28px; height: 16px; background: var(--bg3);
-    border: 1px solid var(--border); border-radius: 8px;
-    position: relative; transition: background 0.25s; flex-shrink: 0;
-  }
-  :root.dark .toggle-track { background: var(--accent); border-color: var(--accent); }
-  .toggle-thumb {
-    position: absolute; top: 2px; left: 2px;
-    width: 10px; height: 10px; background: var(--text-muted);
-    border-radius: 50%; transition: transform 0.25s, background 0.25s;
-  }
-  :root.dark .toggle-thumb { transform: translateX(12px); background: #0a0a0a; }
-
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 48px;
-    background: rgba(245,245,243,0.88);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    transition: background 0.3s;
-  }
-  :root.dark nav { background: rgba(10,10,10,0.88); }
-
-  .nav-logo {
-    font-family: var(--mono); font-size: 13px; color: var(--accent);
-    letter-spacing: 0.05em; text-decoration: none;
-  }
-  .nav-logo span { color: var(--text-muted); }
-
-  .nav-back {
-    font-family: var(--mono); font-size: 11px; color: var(--text-muted);
-    text-decoration: none; letter-spacing: 0.08em;
-    transition: color 0.2s; text-transform: uppercase;
-  }
-  .nav-back:hover { color: var(--accent); }
-
   /* BODY */
-  html { scroll-behavior: smooth; }
   body {
     background: var(--bg); color: var(--text);
     font-family: var(--sans); min-height: 100vh;
@@ -150,34 +66,10 @@
     width: 100%; max-width: 640px;
   }
 
-  /* HEADER */
-  .page-label {
-    font-family: var(--mono); font-size: 11px; color: var(--accent);
-    letter-spacing: 0.15em; text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-
-  .page-title {
-    font-size: clamp(28px, 5vw, 40px); font-weight: 300;
-    letter-spacing: -0.02em; margin-bottom: 8px; line-height: 1.1;
-  }
-
-  .page-title em { font-style: normal; color: var(--accent); }
-
   .page-desc {
     font-size: 14px; color: var(--text-muted);
     line-height: 1.8; margin-bottom: 28px; max-width: 520px;
   }
-
-  /* DISCLAIMER */
-  .disclaimer {
-    display: flex; align-items: flex-start; gap: 10px;
-    padding: 12px 16px; background: var(--accent-dim);
-    border: 1px solid var(--accent-mid); border-left: 3px solid var(--accent);
-    border-radius: 2px; margin-bottom: 28px;
-    font-size: 12px; color: var(--text-muted); line-height: 1.6;
-  }
-  .disclaimer-icon { font-size: 14px; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
 
   /* CARD */
   .card {
@@ -321,35 +213,10 @@
   }
   :root.dark .compare-result.no-match { background: rgba(255,68,68,0.08); border-color: rgba(255,68,68,0.2); }
 
-  /* FOOTER */
-  .page-footer {
-    margin-top: 8px; text-align: center;
-    font-family: var(--mono); font-size: 11px;
-    color: var(--text-dim); letter-spacing: 0.06em;
-  }
-  .page-footer a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
-  .page-footer a:hover { color: var(--accent); }
-
   @media (max-width: 600px) {
     nav { padding: 16px 20px; }
     body { padding: 90px 16px 40px; }
     .card { padding: 24px 20px; }
-  }
-
-  /* ── Accessibility ── */
-  .skip-link {
-    position: fixed; left: 12px; top: -60px; z-index: 1000;
-    padding: 10px 16px; background: var(--accent); color: var(--bg);
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em;
-    text-decoration: none; border-radius: 2px; transition: top 0.15s;
-  }
-  .skip-link:focus { top: 12px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important; scroll-behavior: auto !important;
-    }
   }
 </style>
 </head>
