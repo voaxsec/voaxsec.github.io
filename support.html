@@ -12,21 +12,33 @@
       document.documentElement.classList.add('dark');
     }
   })();
+  // Apply the language before the first paint (this page only): ?lang= first, then the saved choice,
+  // then the browser language. Spanish shows the [lang="es"] blocks and hides the [lang="en"] ones.
+  (function () {
+    var param = new URLSearchParams(location.search).get('lang');
+    var saved = localStorage.getItem('voaxsec-lang');
+    var lang = (param === 'es' || param === 'en') ? param
+             : (saved === 'es' || saved === 'en') ? saved
+             : ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+    if (param === 'es' || param === 'en') localStorage.setItem('voaxsec-lang', param);
+    document.documentElement.lang = lang;
+    if (lang === 'es') document.documentElement.classList.add('es');
+  })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IT Support Services in New York &amp; Remote | VoaxSec</title>
-<meta name="description" content="Remote and on-site IT support in New York: OS installation, malware removal, PC maintenance, backups, hardware upgrades and network setup. Request a free quote.">
+<title>Home Tech Support in NYC, Long Island &amp; Remote | VoaxSec</title>
+<meta name="description" content="Friendly tech support for homes in New York City and Long Island, in person or remote, in English and Spanish: slow computers, viruses and scams, Wi-Fi, new devices, backups and account security.">
 <meta name="author" content="Xavier Olvera">
 <link rel="canonical" href="https://voaxsec.com/support.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VoaxSec">
 <meta property="og:url" content="https://voaxsec.com/support.html">
-<meta property="og:title" content="IT Support Services in New York &amp; Remote | VoaxSec">
-<meta property="og:description" content="Remote and on-site IT support in New York: OS installation, malware removal, PC maintenance, backups, hardware upgrades and network setup. Request a free quote.">
+<meta property="og:title" content="Home Tech Support in NYC, Long Island &amp; Remote | VoaxSec">
+<meta property="og:description" content="Tech help for homes, in person in NYC and Long Island or remote, in English and Spanish. Soporte técnico para hogares, en inglés y español.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@voaxsec">
-<meta name="twitter:title" content="IT Support Services in New York &amp; Remote | VoaxSec">
-<meta name="twitter:description" content="Remote and on-site IT support in New York: OS installation, malware removal, PC maintenance, backups, hardware upgrades and network setup. Request a free quote.">
+<meta name="twitter:title" content="Home Tech Support in NYC, Long Island &amp; Remote | VoaxSec">
+<meta name="twitter:description" content="Tech help for homes, in person in NYC and Long Island or remote, in English and Spanish. Soporte técnico para hogares, en inglés y español.">
 <meta property="og:image" content="https://voaxsec.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,6 +51,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://voaxsec.com/support.html#service",
+  "name": "Home tech support",
+  "serviceType": "Computer and home network support",
+  "url": "https://voaxsec.com/support.html",
+  "provider": { "@id": "https://voaxsec.com/#person", "@type": "Person", "name": "Xavier Olvera", "url": "https://voaxsec.com/" },
+  "areaServed": [
+    { "@type": "City", "name": "New York City" },
+    { "@type": "Place", "name": "Long Island, NY" }
+  ],
+  "availableLanguage": ["English", "Spanish"],
+  "audience": { "@type": "Audience", "audienceType": "Households" }
+}
+</script>
 <style>
   /* Grid adapts to mode */
   :root.dark body::before {
@@ -615,26 +644,209 @@
   @media (max-width: 480px) {
     .services-grid { grid-template-columns: 1fr; }
   }
+
+  /* ═══════════════════════════════════
+     LANGUAGE (this page only)
+  ═══════════════════════════════════ */
+  :root:not(.es) body [lang="es"],
+  :root.es body [lang="en"] { display: none !important; }
+
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+
+  .lang-toggle {
+    display: flex;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-toggle button {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-radius: 16px;
+    padding: 3px 10px;
+    cursor: pointer;
+  }
+
+  .lang-toggle button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  /* ═══════════════════════════════════
+     HERO ACTIONS + AREA
+  ═══════════════════════════════════ */
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: -24px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 2px;
+    border: 1px solid var(--accent);
+    transition: opacity 0.2s, background 0.2s;
+  }
+
+  .btn-primary { background: var(--accent); color: var(--bg); }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-ghost { color: var(--accent); background: transparent; }
+  .btn-ghost:hover { background: var(--accent-dim); }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .fact {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 20px 22px;
+  }
+
+  .fact-kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .fact p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ═══════════════════════════════════
+     HOW IT WORKS
+  ═══════════════════════════════════ */
+  .steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    counter-reset: step;
+  }
+
+  .step {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 28px 24px;
+    counter-increment: step;
+  }
+
+  .step::before {
+    content: '0' counter(step);
+    display: block;
+    font-family: var(--mono);
+    font-size: 22px;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .step h3 { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+  .step p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ═══════════════════════════════════
+     SAFETY LIST
+  ═══════════════════════════════════ */
+  .safety {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .safety li {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 2px;
+    padding: 18px 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .safety strong { display: block; color: var(--text); font-weight: 500; font-size: 14px; margin-bottom: 4px; }
+
+  /* ═══════════════════════════════════
+     FAQ
+  ═══════════════════════════════════ */
+  .faq { display: flex; flex-direction: column; gap: 2px; }
+
+  .faq details {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  .faq summary {
+    cursor: pointer;
+    padding: 18px 22px;
+    font-size: 15px;
+    font-weight: 500;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-family: var(--mono); color: var(--accent); }
+  .faq details[open] summary::after { content: '−'; }
+  .faq details p { padding: 0 22px 20px; font-size: 14px; color: var(--text-muted); line-height: 1.8; }
+
+  .anydesk-links { display: flex; flex-direction: column; gap: 8px; }
+
+  /* Form fields that are optional by language need no extra styling; .field label stays as is. */
+
+  /* RESPONSIVE (new sections) */
+  @media (max-width: 720px) {
+    .facts, .steps, .safety { grid-template-columns: 1fr; }
+    .hero-actions { margin-top: -32px; }
+    .toggle-label { display: none; }
+  }
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="es">Ir al contenido</span></a>
 
 <!-- NAV -->
 <nav>
   <a href="index.html" class="nav-logo">voax<span>sec</span>.com</a>
   <ul class="nav-links">
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#experience">Experience</a></li>
-    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="index.html#about"><span lang="en">About</span><span lang="es">Sobre mí</span></a></li>
+    <li><a href="index.html#experience"><span lang="en">Experience</span><span lang="es">Experiencia</span></a></li>
+    <li><a href="index.html#projects"><span lang="en">Projects</span><span lang="es">Proyectos</span></a></li>
     <li><a href="chatbot.html">Ask Voax AI</a></li>
-    <li><a href="support.html" style="color:var(--accent)">Support</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="support.html" style="color:var(--accent)"><span lang="en">Support</span><span lang="es">Soporte</span></a></li>
+    <li><a href="index.html#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a></li>
   </ul>
+  <div class="nav-right">
+    <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+    </div>
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
       <div class="toggle-track"><div class="toggle-thumb"></div></div>
       <span class="toggle-label">Light</span>
     </button>
+  </div>
 </nav>
 
 <main id="main">
@@ -645,15 +857,46 @@
 <section>
   <div class="container">
     <div class="hero-strip">
-      <div class="hero-badge">Available for remote &amp; on-site support</div>
+      <div class="hero-badge">
+        <span lang="en">In person in NYC &amp; Long Island · Remote anywhere</span>
+        <span lang="es">En persona en NYC y Long Island · A distancia en cualquier lugar</span>
+      </div>
     </div>
-    <p class="section-label">Support Services</p>
-    <h1 class="section-title">IT Support<br><em>Done Right</em></h1>
+    <p class="section-label"><span lang="en">Home tech support</span><span lang="es">Soporte técnico para el hogar</span></p>
+    <h1 class="section-title">
+      <span lang="en">Tech help for your home,<br><em>explained in plain words</em></span>
+      <span lang="es">Ayuda con la tecnología de tu casa,<br><em>explicada con palabras claras</em></span>
+    </h1>
     <p class="section-desc">
-      Professional IT support for individuals and small businesses in New York.
-      Remote or on-site — hardware, software, and everything in between.
-      Request a quote and I'll get back to you within 24 hours.
+      <span lang="en">Slow computer, Wi-Fi that keeps dropping, a suspicious pop-up or a new phone to set up?
+      I help families and individuals with the technology they use every day, at your home or remotely,
+      in English or Spanish.</span>
+      <span lang="es">¿Tu computadora está lenta, el Wi-Fi se cae, te apareció un aviso sospechoso o tienes un teléfono nuevo por configurar?
+      Ayudo a familias y personas con la tecnología que usan todos los días, en tu casa o a distancia,
+      en español o en inglés.</span>
     </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#quote"><span lang="en">Request help</span><span lang="es">Pedir ayuda</span> →</a>
+      <a class="btn btn-ghost" href="#services"><span lang="en">See services</span><span lang="es">Ver servicios</span></a>
+    </div>
+
+    <div class="facts fade-up">
+      <div class="fact">
+        <div class="fact-kicker"><span lang="en">In person</span><span lang="es">En persona</span></div>
+        <p><span lang="en">The five boroughs of New York City and Long Island (Nassau and Suffolk).</span>
+           <span lang="es">Los cinco distritos (boroughs) de la ciudad de Nueva York y Long Island (Nassau y Suffolk).</span></p>
+      </div>
+      <div class="fact">
+        <div class="fact-kicker"><span lang="en">Remote</span><span lang="es">A distancia</span></div>
+        <p><span lang="en">Anywhere with an internet connection, through a secure remote session that you control.</span>
+           <span lang="es">Desde cualquier lugar con internet, con una sesión remota segura que tú controlas.</span></p>
+      </div>
+      <div class="fact">
+        <div class="fact-kicker"><span lang="en">Languages</span><span lang="es">Idiomas</span></div>
+        <p><span lang="en">English and Spanish. Choose the one you are most comfortable with.</span>
+           <span lang="es">Español e inglés. Elige el idioma en el que te sientas más cómodo.</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -662,74 +905,211 @@
 <!-- ═══════════════════════════════════════════
      SERVICES
 ═══════════════════════════════════════════ -->
-<section>
+<section id="services">
   <div class="container">
-    <h2 class="section-label">What I offer</h2>
+    <h2 class="section-label"><span lang="en">What I can help with</span><span lang="es">En qué te puedo ayudar</span></h2>
     <div class="services-grid fade-up">
 
       <div class="service-card">
-        <span class="service-icon">🖥️</span>
+        <span class="service-icon" aria-hidden="true">🐢</span>
         <div class="service-code">SVC_01</div>
-        <div class="service-name">OS Installation</div>
-        <div class="service-desc">Clean installation of Windows 10/11 or Linux. Driver setup, updates, and system optimization included.</div>
+        <h3 class="service-name"><span lang="en">Slow computer tune-up</span><span lang="es">Computadora lenta</span></h3>
+        <div class="service-desc"><span lang="en">Cleanup, updates and startup fixes so your laptop or desktop runs smoothly again.</span>
+          <span lang="es">Limpieza, actualizaciones y ajustes de inicio para que tu laptop o computadora vuelva a funcionar con fluidez.</span></div>
       </div>
 
       <div class="service-card">
-        <span class="service-icon">🛡️</span>
+        <span class="service-icon" aria-hidden="true">🛡️</span>
         <div class="service-code">SVC_02</div>
-        <div class="service-name">Antivirus &amp; Security</div>
-        <div class="service-desc">Malware removal, antivirus setup, and security hardening to keep your system and data protected.</div>
+        <h3 class="service-name"><span lang="en">Viruses, pop-ups &amp; scams</span><span lang="es">Virus, anuncios y estafas</span></h3>
+        <div class="service-desc"><span lang="en">Malware removal, fake "your PC is infected" warnings, and help if you think a scammer got access.</span>
+          <span lang="es">Eliminación de malware, falsos avisos de "tu PC está infectada" y ayuda si crees que un estafador entró a tu equipo.</span></div>
       </div>
 
       <div class="service-card">
-        <span class="service-icon">⚡</span>
+        <span class="service-icon" aria-hidden="true">📶</span>
         <div class="service-code">SVC_03</div>
-        <div class="service-name">PC Maintenance</div>
-        <div class="service-desc">Full system tune-up — cleanup of junk files, startup optimization, and performance improvements.</div>
+        <h3 class="service-name"><span lang="en">Wi-Fi &amp; home network</span><span lang="es">Wi-Fi y red de la casa</span></h3>
+        <div class="service-desc"><span lang="en">Router setup, weak signal and dead zones, secure passwords and a guest network.</span>
+          <span lang="es">Configuración del router, señal débil y zonas sin cobertura, contraseñas seguras y red para invitados.</span></div>
       </div>
 
       <div class="service-card">
-        <span class="service-icon">💾</span>
+        <span class="service-icon" aria-hidden="true">📱</span>
         <div class="service-code">SVC_04</div>
-        <div class="service-name">Backup &amp; Recovery</div>
-        <div class="service-desc">Data backup solutions and file recovery. Never lose your important files again.</div>
+        <h3 class="service-name"><span lang="en">New device setup</span><span lang="es">Equipo nuevo</span></h3>
+        <div class="service-desc"><span lang="en">Set up a new computer, phone or tablet and move your files, photos and contacts over.</span>
+          <span lang="es">Configuro tu computadora, teléfono o tableta nueva y paso tus archivos, fotos y contactos.</span></div>
       </div>
 
       <div class="service-card">
-        <span class="service-icon">🔧</span>
+        <span class="service-icon" aria-hidden="true">🖨️</span>
         <div class="service-code">SVC_05</div>
-        <div class="service-name">Hardware Support</div>
-        <div class="service-desc">RAM upgrades, SSD installation, thermal paste replacement, and general hardware diagnostics.</div>
+        <h3 class="service-name"><span lang="en">Printers, TVs &amp; devices</span><span lang="es">Impresoras, televisores y dispositivos</span></h3>
+        <div class="service-desc"><span lang="en">Printers that won't print, smart TVs, streaming apps and other connected devices.</span>
+          <span lang="es">Impresoras que no imprimen, televisores inteligentes, aplicaciones de streaming y otros dispositivos conectados.</span></div>
       </div>
 
       <div class="service-card">
-        <span class="service-icon">🌐</span>
+        <span class="service-icon" aria-hidden="true">💾</span>
         <div class="service-code">SVC_06</div>
-        <div class="service-name">Network Setup</div>
-        <div class="service-desc">Router configuration, Wi-Fi troubleshooting, and home or small office network setup.</div>
+        <h3 class="service-name"><span lang="en">Backups &amp; photos</span><span lang="es">Respaldos y fotos</span></h3>
+        <div class="service-desc"><span lang="en">Automatic backups and cloud storage, so your family photos and documents are safe.</span>
+          <span lang="es">Respaldos automáticos y almacenamiento en la nube, para que tus fotos y documentos estén seguros.</span></div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon" aria-hidden="true">🔐</span>
+        <div class="service-code">SVC_07</div>
+        <h3 class="service-name"><span lang="en">Account &amp; password security</span><span lang="es">Seguridad de cuentas y contraseñas</span></h3>
+        <div class="service-desc"><span lang="en">Two-step verification, a password manager, and recovering an email or social account.</span>
+          <span lang="es">Verificación en dos pasos, administrador de contraseñas y recuperación de correo o redes sociales.</span></div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon" aria-hidden="true">🔧</span>
+        <div class="service-code">SVC_08</div>
+        <h3 class="service-name"><span lang="en">Upgrades &amp; reinstalls</span><span lang="es">Mejoras y reinstalación</span></h3>
+        <div class="service-desc"><span lang="en">SSD and memory upgrades, hardware diagnostics, and clean Windows installs.</span>
+          <span lang="es">Cambio a disco SSD, más memoria, diagnóstico de hardware e instalación limpia de Windows.</span></div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-icon" aria-hidden="true">🤝</span>
+        <div class="service-code">SVC_09</div>
+        <h3 class="service-name"><span lang="en">Patient help for parents &amp; seniors</span><span lang="es">Ayuda con paciencia para padres y adultos mayores</span></h3>
+        <div class="service-desc"><span lang="en">One-on-one help with email, video calls, online banking safety and spotting scams.</span>
+          <span lang="es">Ayuda personal con el correo, las videollamadas, el uso seguro de la banca en línea y cómo reconocer estafas.</span></div>
       </div>
 
     </div>
+  </div>
+</section>
 
-    <!-- ANYDESK BANNER -->
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════
+     HOW IT WORKS
+═══════════════════════════════════════════ -->
+<section id="how">
+  <div class="container">
+    <h2 class="section-label"><span lang="en">How it works</span><span lang="es">Cómo funciona</span></h2>
+    <ol class="steps fade-up">
+      <li class="step">
+        <h3><span lang="en">Tell me what's wrong</span><span lang="es">Cuéntame qué pasa</span></h3>
+        <p><span lang="en">Fill out the form below and choose whether you prefer a visit or a remote session.</span>
+           <span lang="es">Llena el formulario de abajo y elige si prefieres una visita o una sesión a distancia.</span></p>
+      </li>
+      <li class="step">
+        <h3><span lang="en">Get a quote</span><span lang="es">Recibe un presupuesto</span></h3>
+        <p><span lang="en">I reply within 24 hours with a quote and next steps. Nothing starts until you agree.</span>
+           <span lang="es">Te respondo en menos de 24 horas con un presupuesto y los siguientes pasos. No empiezo nada sin tu aprobación.</span></p>
+      </li>
+      <li class="step">
+        <h3><span lang="en">We fix it together</span><span lang="es">Lo resolvemos juntos</span></h3>
+        <p><span lang="en">I explain what I'm doing as I go, so you know what changed and how to avoid the problem next time.</span>
+           <span lang="es">Te explico lo que hago mientras trabajo, para que sepas qué cambió y cómo evitar el problema la próxima vez.</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════
+     SAFETY
+═══════════════════════════════════════════ -->
+<section id="safety">
+  <div class="container">
+    <h2 class="section-label"><span lang="en">Your safety comes first</span><span lang="es">Tu seguridad es primero</span></h2>
+    <p class="section-desc">
+      <span lang="en">I work in IT support and study cybersecurity, so I treat your devices and your data the way I would want mine treated.</span>
+      <span lang="es">Trabajo en soporte técnico y estudio ciberseguridad, así que cuido tus equipos y tus datos como me gustaría que cuidaran los míos.</span>
+    </p>
+    <ul class="safety fade-up">
+      <li><strong><span lang="en">You stay in control</span><span lang="es">Tú tienes el control</span></strong>
+        <span lang="en">A remote session only starts when you accept it, and you can end it at any moment.</span>
+        <span lang="es">Una sesión remota solo empieza cuando tú la aceptas, y puedes terminarla en cualquier momento.</span></li>
+      <li><strong><span lang="en">I never call you first</span><span lang="es">Nunca te llamo sin que me lo pidas</span></strong>
+        <span lang="en">If someone calls claiming to be tech support and asks to connect to your computer, hang up. Real support starts when you ask for it.</span>
+        <span lang="es">Si alguien te llama diciendo que es soporte técnico y te pide conectarse a tu computadora, cuelga. El soporte real empieza cuando tú lo pides.</span></li>
+      <li><strong><span lang="en">Your files stay private</span><span lang="es">Tus archivos son privados</span></strong>
+        <span lang="en">I only open what the job needs, and I don't keep copies of your files.</span>
+        <span lang="es">Solo abro lo que el trabajo necesita y no guardo copias de tus archivos.</span></li>
+      <li><strong><span lang="en">A clear quote first</span><span lang="es">Primero, un presupuesto claro</span></strong>
+        <span lang="en">You know the cost before any work begins. No surprises.</span>
+        <span lang="es">Sabes cuánto cuesta antes de empezar. Sin sorpresas.</span></li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════
+     REMOTE (ANYDESK)
+═══════════════════════════════════════════ -->
+<section id="remote">
+  <div class="container">
     <div class="remote-banner fade-up">
       <div class="remote-info">
-        <div class="remote-title">// Remote Support</div>
-        <div class="remote-heading">Need help right now?</div>
+        <div class="remote-title"><span lang="en">// Remote support</span><span lang="es">// Soporte a distancia</span></div>
+        <h2 class="remote-heading"><span lang="en">Getting ready for a remote session</span><span lang="es">Cómo prepararte para una sesión a distancia</span></h2>
         <div class="remote-desc">
-          For remote sessions, download AnyDesk first so I can connect to your computer securely.
-          It's free, lightweight, and takes less than a minute to set up.
-          I'll give you the session ID during our call.
+          <span lang="en">Remote sessions use AnyDesk, a free and lightweight app. Download it only when we have a session scheduled,
+          and I'll walk you through it on the call.</span>
+          <span lang="es">Las sesiones a distancia usan AnyDesk, una aplicación gratuita y ligera. Descárgala solo cuando tengamos una sesión acordada;
+          te guío durante la llamada.</span>
         </div>
       </div>
-      <div class="remote-action">
+      <div class="remote-action anydesk-links">
         <a class="anydesk-btn" href="https://download.anydesk.com/AnyDesk.exe" target="_blank" rel="noopener">
           <span class="anydesk-logo">AnyDesk</span>
-          <span class="anydesk-sub">↓ Download for Windows</span>
+          <span class="anydesk-sub">↓ Windows</span>
+        </a>
+        <a class="anydesk-btn" href="https://anydesk.com/en/downloads/mac-os" target="_blank" rel="noopener">
+          <span class="anydesk-logo">AnyDesk</span>
+          <span class="anydesk-sub">↓ Mac</span>
         </a>
       </div>
     </div>
+  </div>
+</section>
 
+<hr class="divider">
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <h2 class="section-label"><span lang="en">Common questions</span><span lang="es">Preguntas frecuentes</span></h2>
+    <div class="faq fade-up">
+      <details>
+        <summary><span lang="en">How much does it cost?</span><span lang="es">¿Cuánto cuesta?</span></summary>
+        <p><span lang="en">It depends on the problem and whether it's a visit or a remote session. Tell me what's going on and I'll send you a quote before any work begins.</span>
+           <span lang="es">Depende del problema y de si es una visita o una sesión a distancia. Cuéntame qué pasa y te envío un presupuesto antes de empezar.</span></p>
+      </details>
+      <details>
+        <summary><span lang="en">Which areas do you visit?</span><span lang="es">¿A qué zonas vas en persona?</span></summary>
+        <p><span lang="en">Manhattan, Brooklyn, Queens, the Bronx, Staten Island and Long Island (Nassau and Suffolk). Outside those areas, I can help remotely.</span>
+           <span lang="es">Manhattan, Brooklyn, Queens, el Bronx, Staten Island y Long Island (Nassau y Suffolk). Fuera de esas zonas, te ayudo a distancia.</span></p>
+      </details>
+      <details>
+        <summary><span lang="en">What do I need for remote help?</span><span lang="es">¿Qué necesito para la ayuda a distancia?</span></summary>
+        <p><span lang="en">A computer that turns on and connects to the internet, and a phone so we can talk. If your computer can't get online, a home visit is usually the better choice.</span>
+           <span lang="es">Una computadora que encienda y se conecte a internet, y un teléfono para que podamos hablar. Si tu computadora no se conecta, normalmente conviene una visita.</span></p>
+      </details>
+      <details>
+        <summary><span lang="en">Do you help in Spanish?</span><span lang="es">¿Atiendes en inglés?</span></summary>
+        <p><span lang="en">Yes. I can help you in English or Spanish, and I can explain things to everyone in the family in the language they prefer.</span>
+           <span lang="es">Sí. Te puedo ayudar en español o en inglés, y explicarle a cada persona de la familia en el idioma que prefiera.</span></p>
+      </details>
+      <details>
+        <summary><span lang="en">Do you work with Mac, iPhone and Android?</span><span lang="es">¿Trabajas con Mac, iPhone y Android?</span></summary>
+        <p><span lang="en">Yes. Most of my work is on Windows, and I also help with Mac, iPhone, iPad and Android devices.</span>
+           <span lang="es">Sí. La mayor parte de mi trabajo es con Windows, y también ayudo con Mac, iPhone, iPad y Android.</span></p>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -740,109 +1120,115 @@
 ═══════════════════════════════════════════ -->
 <section id="quote">
   <div class="container">
-    <h2 class="section-label">Request a quote</h2>
+    <h2 class="section-label"><span lang="en">Request help</span><span lang="es">Pide ayuda</span></h2>
 
     <div class="form-wrapper fade-up">
 
       <!-- LEFT INFO -->
       <div class="form-info">
-        <div class="form-info-title">Let's fix your<br><em>problem today</em></div>
+        <div class="form-info-title">
+          <span lang="en">Let's fix your<br><em>problem today</em></span>
+          <span lang="es">Resolvamos tu<br><em>problema hoy</em></span>
+        </div>
         <div class="form-info-desc">
-          Fill out the form and I'll get back to you within 24 hours with a quote
-          and next steps. No commitment required.
+          <span lang="en">Fill out the form and I'll get back to you within 24 hours with a quote and next steps. No commitment required.</span>
+          <span lang="es">Llena el formulario y te respondo en menos de 24 horas con un presupuesto y los siguientes pasos. Sin compromiso.</span>
         </div>
         <div class="form-details">
-          <div class="form-detail-item">
-            <span class="form-detail-icon">→</span>
-            Response within 24 hours
-          </div>
-          <div class="form-detail-item">
-            <span class="form-detail-icon">→</span>
-            Free diagnosis for remote sessions
-          </div>
-          <div class="form-detail-item">
-            <span class="form-detail-icon">→</span>
-            Remote &amp; on-site available in New York
-          </div>
-          <div class="form-detail-item">
-            <span class="form-detail-icon">→</span>
-            No fix, no charge policy
-          </div>
+          <div class="form-detail-item"><span class="form-detail-icon">→</span>
+            <span lang="en">Response within 24 hours</span><span lang="es">Respuesta en menos de 24 horas</span></div>
+          <div class="form-detail-item"><span class="form-detail-icon">→</span>
+            <span lang="en">Free diagnosis for remote sessions</span><span lang="es">Diagnóstico gratis en sesiones a distancia</span></div>
+          <div class="form-detail-item"><span class="form-detail-icon">→</span>
+            <span lang="en">Visits in NYC and Long Island</span><span lang="es">Visitas en NYC y Long Island</span></div>
+          <div class="form-detail-item"><span class="form-detail-icon">→</span>
+            <span lang="en">No fix, no charge</span><span lang="es">Si no se resuelve, no se cobra</span></div>
         </div>
       </div>
 
       <!-- RIGHT FORM -->
       <div class="contact-form">
 
-        <div id="form-success" class="form-message success" style="display:none">
-          ✓ &nbsp; Message sent! I'll get back to you within 24 hours.
+        <div id="form-success" class="form-message success" role="status" style="display:none"></div>
+        <div id="form-error" class="form-message error" role="alert" style="display:none"></div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="fname"><span lang="en">First name *</span><span lang="es">Nombre *</span></label>
+            <input type="text" id="fname" data-ph="fname" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="lname"><span lang="en">Last name *</span><span lang="es">Apellido *</span></label>
+            <input type="text" id="lname" data-ph="lname" autocomplete="family-name" required>
+          </div>
         </div>
-        <div id="form-error" class="form-message error" style="display:none">
-          ✗ &nbsp; Something went wrong. Please try again or email voaxsec@gmail.com
+
+        <div class="field">
+          <label for="email"><span lang="en">Email address *</span><span lang="es">Correo electrónico *</span></label>
+          <input type="email" id="email" data-ph="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="phone"><span lang="en">Phone (optional)</span><span lang="es">Teléfono (opcional)</span></label>
+          <input type="tel" id="phone" data-ph="phone" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="service"><span lang="en">What do you need help with? *</span><span lang="es">¿Con qué necesitas ayuda? *</span></label>
+          <select id="service" required>
+            <option value="" disabled selected data-en="Select a service..." data-es="Elige un servicio..."></option>
+            <option value="Slow computer" data-en="Slow computer tune-up" data-es="Computadora lenta"></option>
+            <option value="Viruses, pop-ups & scams" data-en="Viruses, pop-ups &amp; scams" data-es="Virus, anuncios y estafas"></option>
+            <option value="Wi-Fi & home network" data-en="Wi-Fi &amp; home network" data-es="Wi-Fi y red de la casa"></option>
+            <option value="New device setup" data-en="New device setup" data-es="Equipo nuevo"></option>
+            <option value="Printers, TVs & devices" data-en="Printers, TVs &amp; devices" data-es="Impresoras, televisores y dispositivos"></option>
+            <option value="Backups & photos" data-en="Backups &amp; photos" data-es="Respaldos y fotos"></option>
+            <option value="Account & password security" data-en="Account &amp; password security" data-es="Seguridad de cuentas y contraseñas"></option>
+            <option value="Upgrades & reinstalls" data-en="Upgrades &amp; reinstalls" data-es="Mejoras y reinstalación"></option>
+            <option value="Help for parents & seniors" data-en="Help for parents &amp; seniors" data-es="Ayuda para padres y adultos mayores"></option>
+            <option value="Other / Not sure" data-en="Other / Not sure" data-es="Otro / No estoy seguro"></option>
+          </select>
         </div>
 
         <div class="form-row">
           <div class="field">
-            <label>First Name *</label>
-            <input type="text" id="fname" placeholder="John" required>
+            <label for="support-type"><span lang="en">Visit or remote? *</span><span lang="es">¿Visita o a distancia? *</span></label>
+            <select id="support-type" required>
+              <option value="" disabled selected data-en="Select..." data-es="Elige..."></option>
+              <option value="Remote" data-en="Remote (AnyDesk)" data-es="A distancia (AnyDesk)"></option>
+              <option value="Home visit" data-en="Home visit (NYC / Long Island)" data-es="Visita a domicilio (NYC / Long Island)"></option>
+              <option value="Either" data-en="Either works for me" data-es="Cualquiera me sirve"></option>
+            </select>
           </div>
           <div class="field">
-            <label>Last Name *</label>
-            <input type="text" id="lname" placeholder="Doe" required>
+            <label for="pref-lang"><span lang="en">Preferred language *</span><span lang="es">Idioma preferido *</span></label>
+            <select id="pref-lang" required>
+              <option value="English">English</option>
+              <option value="Spanish">Español</option>
+            </select>
           </div>
         </div>
 
         <div class="field">
-          <label>Email Address *</label>
-          <input type="email" id="email" placeholder="john@example.com" required>
+          <label for="location"><span lang="en">Neighborhood or town (for visits)</span><span lang="es">Barrio o pueblo (para visitas)</span></label>
+          <input type="text" id="location" data-ph="location" autocomplete="address-level2">
         </div>
 
         <div class="field">
-          <label>Phone (optional)</label>
-          <input type="tel" id="phone" placeholder="+1 (917) 000-0000">
-        </div>
-
-        <div class="field">
-          <label>Service Needed *</label>
-          <select id="service" required>
-            <option value="" disabled selected>Select a service...</option>
-            <option value="OS Installation">OS Installation</option>
-            <option value="Antivirus & Security">Antivirus &amp; Security</option>
-            <option value="PC Maintenance">PC Maintenance</option>
-            <option value="Backup & Recovery">Backup &amp; Recovery</option>
-            <option value="Hardware Support">Hardware Support</option>
-            <option value="Network Setup">Network Setup</option>
-            <option value="Other">Other / Not sure</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>Preferred Support Type *</label>
-          <select id="support-type" required>
-            <option value="" disabled selected>Select type...</option>
-            <option value="Remote">Remote (via AnyDesk)</option>
-            <option value="On-site">On-site — New York</option>
-            <option value="Either">Either works for me</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>Describe your issue *</label>
-          <textarea id="message" placeholder="Tell me what's going on with your computer. The more detail, the better..." required></textarea>
+          <label for="message"><span lang="en">Describe the problem *</span><span lang="es">Describe el problema *</span></label>
+          <textarea id="message" data-ph="message" required></textarea>
         </div>
 
         <!-- ANYDESK CHECKBOX -->
         <label class="remote-check" id="anydesk-check">
           <input type="checkbox" id="has-anydesk">
           <div class="check-box"></div>
-          <span class="check-text">I already have AnyDesk installed</span>
+          <span class="check-text"><span lang="en">I already have AnyDesk installed</span><span lang="es">Ya tengo AnyDesk instalado</span></span>
         </label>
 
-        <button class="submit-btn" id="submit-btn" onclick="submitForm()">
-          Send Request →
-        </button>
+        <button class="submit-btn" id="submit-btn" type="button" onclick="submitForm()"></button>
 
-        <p class="form-note">// Your info is only used to respond to your request.</p>
+        <p class="form-note"><span lang="en">// Your info is only used to respond to your request.</span><span lang="es">// Tus datos solo se usan para responder a tu solicitud.</span></p>
 
       </div>
     </div>
@@ -857,6 +1243,59 @@
 </footer>
 
 <script>
+  // ─────────────────────────────────────────────
+  // LANGUAGE — English / Spanish (this page only)
+  // ─────────────────────────────────────────────
+  const I18N = {
+    en: {
+      title: 'Home Tech Support in NYC, Long Island & Remote | VoaxSec',
+      ph: { fname: 'Maria', lname: 'Lopez', email: 'maria@example.com', phone: '+1 (917) 000-0000',
+            location: 'e.g. Jackson Heights, Hempstead', message: "Tell me what's happening with your device. The more detail, the better..." },
+      send: 'Send request →', sending: 'Sending...',
+      required: '✗  Please fill in all required fields.',
+      badEmail: '✗  Please enter a valid email address.',
+      ok: "✓  Message sent! I'll get back to you within 24 hours.",
+      fail: '✗  Something went wrong. Please try again or email voaxsec@gmail.com'
+    },
+    es: {
+      title: 'Soporte técnico para hogares en NYC, Long Island y a distancia | VoaxSec',
+      ph: { fname: 'María', lname: 'López', email: 'maria@ejemplo.com', phone: '+1 (917) 000-0000',
+            location: 'p. ej. Jackson Heights, Hempstead', message: 'Cuéntame qué le pasa a tu equipo. Entre más detalles, mejor...' },
+      send: 'Enviar solicitud →', sending: 'Enviando...',
+      required: '✗  Por favor completa todos los campos obligatorios.',
+      badEmail: '✗  Por favor escribe un correo electrónico válido.',
+      ok: '✓  ¡Mensaje enviado! Te respondo en menos de 24 horas.',
+      fail: '✗  Algo salió mal. Inténtalo de nuevo o escribe a voaxsec@gmail.com'
+    }
+  };
+
+  function currentLang() { return document.documentElement.classList.contains('es') ? 'es' : 'en'; }
+
+  function applyLang(lang, save) {
+    const root = document.documentElement;
+    root.classList.toggle('es', lang === 'es');
+    root.lang = lang;
+    if (save) localStorage.setItem('voaxsec-lang', lang);
+    const t = I18N[lang];
+    document.title = t.title;
+    document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t.ph[el.dataset.ph]; });
+    document.querySelectorAll('option[data-en]').forEach(o => { o.textContent = o.dataset[lang]; });
+    document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)));
+    const btn = document.getElementById('submit-btn');
+    if (!btn.disabled) btn.textContent = t.send;
+    // Default the "preferred language" answer to the page language until the visitor changes it.
+    const pref = document.getElementById('pref-lang');
+    if (!pref.dataset.touched) pref.value = lang === 'es' ? 'Spanish' : 'English';
+    // Hide any old form message, which would be in the other language.
+    document.getElementById('form-success').style.display = 'none';
+    document.getElementById('form-error').style.display = 'none';
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(b =>
+    b.addEventListener('click', () => applyLang(b.dataset.setLang, true)));
+  document.getElementById('pref-lang').addEventListener('change', function () { this.dataset.touched = '1'; });
+  applyLang(currentLang(), false);
+
   // ─────────────────────────────────────────────
   // ANYDESK CHECKBOX TOGGLE
   // ─────────────────────────────────────────────
@@ -883,47 +1322,47 @@
   // SUBMIT FORM — Web3Forms
   // ─────────────────────────────────────────────
   async function submitForm() {
-    // Leer valores
+    const t = I18N[currentLang()];
     const fname       = document.getElementById('fname').value.trim();
     const lname       = document.getElementById('lname').value.trim();
     const email       = document.getElementById('email').value.trim();
     const phone       = document.getElementById('phone').value.trim();
     const service     = document.getElementById('service').value;
     const supportType = document.getElementById('support-type').value;
+    const prefLang    = document.getElementById('pref-lang').value;
+    const location    = document.getElementById('location').value.trim();
     const message     = document.getElementById('message').value.trim();
     const hasAnydesk  = document.getElementById('has-anydesk').checked;
 
-    // Validación básica
-    if (!fname || !lname || !email || !service || !supportType || !message) {
-      showMessage('error', '✗ &nbsp; Please fill in all required fields.');
+    if (!fname || !lname || !email || !service || !supportType || !prefLang || !message) {
+      showMessage('error', t.required);
       return;
     }
 
-    // Validar email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      showMessage('error', '✗ &nbsp; Please enter a valid email address.');
+      showMessage('error', t.badEmail);
       return;
     }
 
-    // Deshabilitar botón mientras envía
     const btn = document.getElementById('submit-btn');
     btn.disabled = true;
-    btn.textContent = 'Sending...';
+    btn.textContent = t.sending;
 
-    // Armar el payload para Web3Forms
     const payload = {
       access_key: '70c91a16-51ea-40dd-8a69-d2726bcecfa4',
-      subject: `VoaxSec Support Request — ${service}`,
+      subject: `VoaxSec Home Support Request — ${service}`,
       from_name: `${fname} ${lname}`,
       email: email,
-      // Campos del mensaje
       'Full Name': `${fname} ${lname}`,
       'Email': email,
       'Phone': phone || 'Not provided',
       'Service Requested': service,
       'Support Type': supportType,
+      'Preferred Language': prefLang,
+      'Neighborhood / Town': location || 'Not provided',
       'AnyDesk Installed': hasAnydesk ? 'Yes' : 'No',
+      'Page Language': currentLang() === 'es' ? 'Spanish' : 'English',
       'Message': message
     };
 
@@ -933,75 +1372,46 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-
       const data = await response.json();
-
       if (data.success) {
-        // Éxito
-        showMessage('success', '✓ &nbsp; Message sent! I\'ll get back to you within 24 hours.');
+        showMessage('success', t.ok);
         clearForm();
       } else {
         throw new Error('Submission failed');
       }
     } catch (err) {
-      showMessage('error', '✗ &nbsp; Something went wrong. Please try again or email voaxsec@gmail.com');
+      showMessage('error', t.fail);
     }
 
-    // Rehabilitar botón
     btn.disabled = false;
-    btn.textContent = 'Send Request →';
+    btn.textContent = I18N[currentLang()].send;
   }
 
   // ─────────────────────────────────────────────
-  // MOSTRAR MENSAJE DE ÉXITO O ERROR
+  // SUCCESS OR ERROR MESSAGE (textContent: no HTML)
   // ─────────────────────────────────────────────
   function showMessage(type, text) {
     const success = document.getElementById('form-success');
     const error   = document.getElementById('form-error');
-
     success.style.display = 'none';
     error.style.display   = 'none';
-
-    if (type === 'success') {
-      success.innerHTML = text;
-      success.style.display = 'block';
-      // Scroll al mensaje
-      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } else {
-      error.innerHTML = text;
-      error.style.display = 'block';
-      error.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
+    const box = type === 'success' ? success : error;
+    box.textContent = text;
+    box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  // ─────────────────────────────────────────────
-  // LIMPIAR FORMULARIO DESPUÉS DE ENVIAR
-  // ─────────────────────────────────────────────
   function clearForm() {
-    document.getElementById('fname').value       = '';
-    document.getElementById('lname').value       = '';
-    document.getElementById('email').value       = '';
-    document.getElementById('phone').value       = '';
-    document.getElementById('service').value     = '';
+    ['fname', 'lname', 'email', 'phone', 'location', 'message'].forEach(id => { document.getElementById(id).value = ''; });
+    document.getElementById('service').value      = '';
     document.getElementById('support-type').value = '';
-    document.getElementById('message').value     = '';
     document.getElementById('has-anydesk').checked = false;
     document.getElementById('anydesk-check').classList.remove('active');
   }
 
   // ─────────────────────────────────────────────
-  // THEME TOGGLE — Light / Dark
-  // Default: light. Persists via localStorage.
+  // THEME TOGGLE — Light / Dark (applied in <head>; this only handles the button)
   // ─────────────────────────────────────────────
-  (function() {
-    // Check saved preference; default is light
-    const saved = localStorage.getItem('voaxsec-theme');
-    if (saved === 'dark') {
-      document.documentElement.classList.add('dark');
-    }
-    updateToggleLabel();
-  })();
-
   function toggleTheme() {
     const isDark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('voaxsec-theme', isDark ? 'dark' : 'light');
@@ -1010,10 +1420,9 @@
 
   function updateToggleLabel() {
     const isDark = document.documentElement.classList.contains('dark');
-    const labels = document.querySelectorAll('.toggle-label');
-    labels.forEach(l => l.textContent = isDark ? 'Dark' : 'Light');
+    document.querySelectorAll('.toggle-label').forEach(l => l.textContent = isDark ? 'Dark' : 'Light');
   }
-
+  updateToggleLabel();
 </script>
 
 </body>
